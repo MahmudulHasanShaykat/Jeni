@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Dearest Jeni</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes, Dancing Script, and Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'vibes': ['"Great Vibes"', 'cursive'],
+                        'dancing': ['"Dancing Script"', 'cursive'],
+                        'quicksand': ['"Quicksand"', 'sans-serif'],
+                    },
+                    colors: {
+                        'blush': '#fdf2f4',
+                        'rose-soft': '#fce7ec',
+                        'rose-petal': '#f9c5d1',
+                        'rose-gold': '#e09f9f',
+                        'rose-deep': '#b86b77',
+                        'cream': '#fffaf5',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Base aesthetic & animated gradient background */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fffaf5 0%, #fdf2f4 35%, #fce7ec 70%, #f9e1e6 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #6b4c52;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Delicate Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.58);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 10px 30px -10px rgba(184, 107, 119, 0.15);
+        }
+
+        .glass-strong {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 15px 35px -10px rgba(184, 107, 119, 0.2);
+        }
+
+        /* Floating & Pulsing Animations */
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.4)); }
+            50% { transform: scale(1.12); filter: drop-shadow(0 0 18px rgba(244, 114, 182, 0.75)); }
+        }
+        .animate-pulse-heart {
+            animation: pulseHeart 2.4s ease-in-out infinite;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* Typing cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.9s infinite;
+            color: #d9778b;
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* 3D Flip Cards */
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner,
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Polaroid Memory Cards */
+        .polaroid-card {
+            background: #fffdf9;
+            padding: 0.75rem 0.75rem 1.25rem 0.75rem;
+            border-radius: 1rem;
+            box-shadow: 0 12px 28px -8px rgba(184, 107, 119, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+        }
+        .polaroid-card:hover {
+            transform: translateY(-8px) rotate(0deg) scale(1.03) !important;
+            box-shadow: 0 22px 42px -10px rgba(244, 114, 182, 0.34);
+            z-index: 20;
+        }
+
+        /* Interactive Multi-Jar Shake & Lid Pop */
+        @keyframes jarShake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-10deg) scale(1.08); }
+            40% { transform: rotate(10deg) scale(1.1); }
+            60% { transform: rotate(-6deg) scale(1.06); }
+            80% { transform: rotate(6deg) scale(1.04); }
+        }
+        .jar-shaking {
+            animation: jarShake 0.55s ease-in-out;
+        }
+        .jar-lid {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .jar-card:hover .jar-lid {
+            transform: translateY(-6px) rotate(-6deg);
+        }
+
+        /* Love Letter Envelope */
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            height: 250px;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .envelope-wrapper:hover {
+            transform: translateY(-4px);
+        }
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #f3d1d8, #e6b8c2);
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(184, 107, 119, 0.25);
+        }
+        .envelope-letter {
+            position: absolute;
+            left: 5%;
+            right: 5%;
+            bottom: 8%;
+            height: 84%;
+            background: #fffdf9;
+            border-radius: 10px;
+            padding: 1.25rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.9s cubic-bezier(0.34, 1.36, 0.64, 1), height 0.6s ease;
+            z-index: 2;
+            overflow-y: auto;
+            border: 1px solid #f7e4e8;
+        }
+        .envelope-wrapper.open .envelope-letter {
+            transform: translateY(-135px);
+            height: 118%;
+            z-index: 15;
+            box-shadow: 0 15px 35px rgba(184, 107, 119, 0.25);
+        }
+        .envelope-front-left {
+            position: absolute;
+            inset: 0;
+            background: #f8dde3;
+            clip-path: polygon(0 0, 52% 52%, 0 100%);
+            border-bottom-left-radius: 12px;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .envelope-front-right {
+            position: absolute;
+            inset: 0;
+            background: #f5d2da;
+            clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+            border-bottom-right-radius: 12px;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .envelope-front-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #f1c6d0, #f9dfe5);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            border-radius: 0 0 12px 12px;
+            z-index: 4;
+            pointer-events: none;
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 55%;
+            background: linear-gradient(to bottom, #e9b9c4, #f5d3db);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s 0.3s;
+            z-index: 5;
+            border-radius: 12px 12px 0 0;
+        }
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .wax-seal {
+            position: absolute;
+            top: 46%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 54px;
+            height: 54px;
+            background: radial-gradient(circle at 30% 30%, #e66b85, #b83b5e);
+            border-radius: 50%;
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffeef2;
+            box-shadow: 0 4px 12px rgba(184, 59, 94, 0.45), inset 0 2px 4px rgba(255,255,255,0.4);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+            pointer-events: none;
+        }
+        .envelope-letter::-webkit-scrollbar {
+            width: 4px;
+        }
+        .envelope-letter::-webkit-scrollbar-thumb {
+            background: #f2c0cb;
+            border-radius: 10px;
+        }
+
+        /* Background Canvas */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Cursor trail heart */
+        .trail-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            animation: trailFade 1s ease-out forwards;
+        }
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8) translateY(0); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1.4) translateY(-30px) rotate(20deg); }
+        }
+
+
+        /* Floating Glass Music Player */
+        .music-dock {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 45;
+            width: 310px;
+            max-width: calc(100vw - 36px);
+            border-radius: 1.5rem;
+            padding: 0.85rem 1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .music-dock.minimized .music-body {
+            display: none;
+        }
+
+        /* Toast pop */
+        .love-toast {
+            animation: toastPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes toastPop {
+            0% { opacity: 0; transform: translateY(18px) scale(0.9); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body class="relative min-h-screen antialiased selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- Floating Hearts, Petals & Sparkles Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Floating Toast Container -->
+    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full px-4"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-40 glass rounded-full px-4 sm:px-6 py-2.5 flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium text-rose-deep/90 max-w-[95vw] overflow-x-auto whitespace-nowrap">
+        <a href="#hero" class="hover:text-pink-500 transition-colors">Home</a>
+        <a href="#gallery" class="hover:text-pink-500 transition-colors">Photos</a>
+        <a href="#love-jar" class="hover:text-pink-500 transition-colors">Love Jars</a>
+        <a href="#reasons" class="hover:text-pink-500 transition-colors">Why Jeni</a>
+        <a href="#moments" class="hover:text-pink-500 transition-colors hidden sm:inline">Moments</a>
+        <a href="#letter" class="hover:text-pink-500 transition-colors">Letter</a>
+        <a href="#playful" class="hover:text-pink-500 transition-colors">Hugs</a>
+    </nav>
+
+    <main class="relative z-10">
+
+        <!-- 1. Hero Section -->
+        <section id="hero" class="min-h-screen flex flex-col items-center justify-center px-6 text-center pt-20 pb-12">
+            <div class="animate-pulse-heart mb-6">
+                <svg class="w-16 h-16 sm:w-20 sm:h-20 text-rose-400" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+
+            <p class="font-dancing text-2xl sm:text-3xl text-rose-deep/80 mb-2">To My Favorite Person in the World</p>
+            <h1 class="font-vibes text-6xl sm:text-8xl text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-pink-500 to-rose-gold drop-shadow-sm py-2">
+                For My Dearest Jeni
+            </h1>
+
+            <div class="h-12 flex items-center justify-center mt-2 mb-8">
+                <p id="typing-text" class="text-base sm:text-xl text-rose-deep/90 font-medium tracking-wide typing-cursor"></p>
+            </div>
+
+            <button id="open-heart-btn" type="button" class="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-rose-400 to-pink-400 text-white font-semibold text-base sm:text-lg shadow-lg shadow-rose-300/50 hover:shadow-xl hover:shadow-rose-400/60 hover:-translate-y-1 active:translate-y-0 transition-all duration-300 cursor-pointer">
+                <span>Open My Heart</span>
+                <svg class="w-5 h-5 group-hover:scale-125 transition-transform" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </button>
+
+            <div class="mt-16 animate-bounce text-rose-300">
+                <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 2. Polaroid Photo Gallery (All 10 Memories) -->
+        <section id="gallery" class="max-w-6xl mx-auto px-6 py-24">
+            <div class="text-center mb-16 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-rose-400 font-semibold">Captured Forever</span>
+                <h2 class="font-vibes text-5xl sm:text-6xl text-rose-deep mt-2">My Favorite Photos of You, Jeni</h2>
+                <p class="text-sm sm:text-base text-rose-deep/75 mt-3 max-w-md mx-auto">Tap any Polaroid to zoom in and read the sweet note I wrote for it. 💕</p>
+            </div>
+
+            <div id="polaroid-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- 3. 5 Interactive Themed Love Jars Shelf -->
+        <section id="love-jar" class="max-w-6xl mx-auto px-6 py-24 text-center">
+            <div class="text-center mb-12 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-rose-400 font-semibold">Pick A Glowing Jar</span>
+                <h2 class="font-vibes text-5xl sm:text-6xl text-rose-deep mt-2">Jeni's Love Jars Shelf</h2>
+                <p class="text-sm sm:text-base text-rose-deep/75 mt-3 max-w-lg mx-auto">5 magical jars filled with 60 lovey-dovey notes just for you, Jeni. Tap any jar whenever you need a smile, a hug, or a little extra love! ✨</p>
+                <div class="inline-flex items-center gap-2 mt-5 px-5 py-2 rounded-full glass border border-rose-200/80 text-xs sm:text-sm font-semibold text-rose-deep shadow-sm">
+                    <span>💌 Notes Opened:</span>
+                    <span id="jar-opened-count" class="text-pink-500 font-bold text-base">0</span>
+                </div>
+            </div>
+
+            <div class="glass-strong rounded-[2.5rem] p-6 sm:p-10 reveal">
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6 items-center justify-items-center">
+                    <!-- Jar 1: Sweet Compliments -->
+                    <button type="button" data-jar="compliments" class="jar-card group relative flex flex-col items-center justify-center w-full max-w-[170px] py-6 px-3 rounded-3xl bg-gradient-to-b from-pink-100/90 via-rose-50/90 to-pink-200/80 border-2 border-white shadow-lg shadow-pink-300/40 hover:shadow-xl hover:shadow-pink-400/50 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                        <span class="jar-lid block w-12 h-3 rounded-full bg-gradient-to-r from-pink-300 via-rose-200 to-pink-300 border border-white shadow-sm mb-0.5"></span>
+                        <span class="text-5xl group-hover:scale-110 transition-transform duration-300">🫙</span>
+                        <span class="text-xs font-bold text-rose-deep mt-2 leading-tight">Sweet Compliments</span>
+                        <span class="text-[10px] text-pink-500 font-medium mt-0.5">12 notes • 🌸</span>
+                        <span class="absolute -top-2 -right-2 text-lg animate-pulse">💖</span>
+                    </button>
+
+                    <!-- Jar 2: Miss You Jar -->
+                    <button type="button" data-jar="missyou" class="jar-card group relative flex flex-col items-center justify-center w-full max-w-[170px] py-6 px-3 rounded-3xl bg-gradient-to-b from-purple-100/90 via-fuchsia-50/90 to-violet-200/80 border-2 border-white shadow-lg shadow-purple-300/40 hover:shadow-xl hover:shadow-purple-400/50 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                        <span class="jar-lid block w-12 h-3 rounded-full bg-gradient-to-r from-purple-300 via-fuchsia-200 to-purple-300 border border-white shadow-sm mb-0.5"></span>
+                        <span class="text-5xl group-hover:scale-110 transition-transform duration-300">🫙</span>
+                        <span class="text-xs font-bold text-purple-900/80 mt-2 leading-tight">Miss You Jar</span>
+                        <span class="text-[10px] text-purple-500 font-medium mt-0.5">12 notes • 🌙</span>
+                        <span class="absolute -top-2 -right-2 text-lg animate-bounce">💜</span>
+                    </button>
+
+                    <!-- Jar 3: Late Night Love -->
+                    <button type="button" data-jar="latenight" class="jar-card group relative flex flex-col items-center justify-center w-full max-w-[170px] py-6 px-3 rounded-3xl bg-gradient-to-b from-amber-100/90 via-rose-50/90 to-orange-200/80 border-2 border-white shadow-lg shadow-amber-300/40 hover:shadow-xl hover:shadow-amber-400/50 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                        <span class="jar-lid block w-12 h-3 rounded-full bg-gradient-to-r from-amber-300 via-yellow-100 to-rose-300 border border-white shadow-sm mb-0.5"></span>
+                        <span class="text-5xl group-hover:scale-110 transition-transform duration-300">🫙</span>
+                        <span class="text-xs font-bold text-amber-900/80 mt-2 leading-tight">Late Night Love</span>
+                        <span class="text-[10px] text-amber-600 font-medium mt-0.5">12 notes • ✨</span>
+                        <span class="absolute -top-2 -right-2 text-lg animate-pulse">🌟</span>
+                    </button>
+
+                    <!-- Jar 4: Cute & Silly -->
+                    <button type="button" data-jar="silly" class="jar-card group relative flex flex-col items-center justify-center w-full max-w-[170px] py-6 px-3 rounded-3xl bg-gradient-to-b from-orange-100/90 via-rose-50/90 to-pink-100/90 border-2 border-white shadow-lg shadow-orange-200/60 hover:shadow-xl hover:shadow-orange-300/60 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                        <span class="jar-lid block w-12 h-3 rounded-full bg-gradient-to-r from-orange-200 via-rose-100 to-pink-200 border border-white shadow-sm mb-0.5"></span>
+                        <span class="text-5xl group-hover:scale-110 transition-transform duration-300">🫙</span>
+                        <span class="text-xs font-bold text-rose-deep mt-2 leading-tight">Cute & Silly</span>
+                        <span class="text-[10px] text-orange-500 font-medium mt-0.5">12 notes • 🧸</span>
+                        <span class="absolute -top-2 -right-2 text-lg animate-bounce">😘</span>
+                    </button>
+
+                    <!-- Jar 5: Forever & Future -->
+                    <button type="button" data-jar="forever" class="jar-card col-span-2 sm:col-span-1 group relative flex flex-col items-center justify-center w-full max-w-[170px] py-6 px-3 rounded-3xl bg-gradient-to-b from-rose-200/90 via-red-100/80 to-pink-200/90 border-2 border-white shadow-lg shadow-rose-400/40 hover:shadow-xl hover:shadow-rose-500/50 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                        <span class="jar-lid block w-12 h-3 rounded-full bg-gradient-to-r from-rose-400 via-pink-200 to-red-300 border border-white shadow-sm mb-0.5"></span>
+                        <span class="text-5xl group-hover:scale-110 transition-transform duration-300">🫙</span>
+                        <span class="text-xs font-bold text-rose-900 mt-2 leading-tight">Forever & Future</span>
+                        <span class="text-[10px] text-rose-600 font-medium mt-0.5">12 notes • 💍</span>
+                        <span class="absolute -top-2 -right-2 text-lg animate-pulse">❤️</span>
+                    </button>
+                </div>
+
+                <!-- Hint below shelf -->
+                <p class="font-dancing text-2xl text-rose-deep/70 mt-8">Tap any jar above to open a sweet note popup, Jeni! 💌</p>
+            </div>
+        </section>
+
+        <!-- 4. Reasons I Love You, Jeni (3D Flip Cards) -->
+        <section id="reasons" class="max-w-6xl mx-auto px-6 py-24">
+            <div class="text-center mb-16 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-rose-400 font-semibold">Little Reminders</span>
+                <h2 class="font-vibes text-5xl sm:text-6xl text-rose-deep mt-2">Reasons I Love You, Jeni</h2>
+                <p class="text-sm sm:text-base text-rose-deep/75 mt-3 max-w-md mx-auto">Hover or tap each glowing card to reveal why you mean the world to me.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Card 1 -->
+                <div class="flip-card h-64 cursor-pointer reveal animate-float-slow" style="animation-delay: 0s;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-6 text-center border border-rose-200/70">
+                            <span class="text-4xl mb-3">🌸</span>
+                            <h3 class="font-dancing text-3xl text-rose-deep">Your Sweet Smile</h3>
+                            <p class="text-xs text-rose-400 mt-3 uppercase tracking-widest">Tap to reveal</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-rose-300 to-pink-400 text-white flex flex-col items-center justify-center p-6 text-center shadow-lg">
+                            <p class="font-medium text-base leading-relaxed">The way your eyes light up when you smile instantly turns my hardest days into the warmest sunshine.</p>
+                            <span class="mt-4 text-xl">💕</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card h-64 cursor-pointer reveal animate-float-slow" style="animation-delay: 0.4s;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-6 text-center border border-rose-200/70">
+                            <span class="text-4xl mb-3">✨</span>
+                            <h3 class="font-dancing text-3xl text-rose-deep">Your Gentle Heart</h3>
+                            <p class="text-xs text-rose-400 mt-3 uppercase tracking-widest">Tap to reveal</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-pink-300 to-rose-400 text-white flex flex-col items-center justify-center p-6 text-center shadow-lg">
+                            <p class="font-medium text-base leading-relaxed">You have the kindest, softest soul I have ever known. Every person around you feels warmer just by knowing you.</p>
+                            <span class="mt-4 text-xl">💖</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card h-64 cursor-pointer reveal animate-float-slow" style="animation-delay: 0.8s;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-6 text-center border border-rose-200/70">
+                            <span class="text-4xl mb-3">🎶</span>
+                            <h3 class="font-dancing text-3xl text-rose-deep">Your Lovely Laugh</h3>
+                            <p class="text-xs text-rose-400 mt-3 uppercase tracking-widest">Tap to reveal</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-rose-400 to-pink-500 text-white flex flex-col items-center justify-center p-6 text-center shadow-lg">
+                            <p class="font-medium text-base leading-relaxed">Your laugh is literally my favorite melody in the entire universe. Making you giggle is my favorite hobby.</p>
+                            <span class="mt-4 text-xl">🥰</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flip-card h-64 cursor-pointer reveal animate-float-slow" style="animation-delay: 1.2s;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-6 text-center border border-rose-200/70">
+                            <span class="text-4xl mb-3">🧸</span>
+                            <h3 class="font-dancing text-3xl text-rose-deep">Your Cute Habits</h3>
+                            <p class="text-xs text-rose-400 mt-3 uppercase tracking-widest">Tap to reveal</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-amber-300 to-rose-400 text-white flex flex-col items-center justify-center p-6 text-center shadow-lg">
+                            <p class="font-medium text-base leading-relaxed">From your silly jokes to the cute faces you make when you're sleepy, every little detail about you melts my heart.</p>
+                            <span class="mt-4 text-xl">💗</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="flip-card h-64 cursor-pointer reveal animate-float-slow" style="animation-delay: 1.6s;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-6 text-center border border-rose-200/70">
+                            <span class="text-4xl mb-3">🏡</span>
+                            <h3 class="font-dancing text-3xl text-rose-deep">You Feel Like Home</h3>
+                            <p class="text-xs text-rose-400 mt-3 uppercase tracking-widest">Tap to reveal</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-rose-300 to-purple-300 text-white flex flex-col items-center justify-center p-6 text-center shadow-lg">
+                            <p class="font-medium text-base leading-relaxed">Wherever you are, Jeni, that is where my heart belongs. You are my calm in every storm and my safest place.</p>
+                            <span class="mt-4 text-xl">🤍</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="flip-card h-64 cursor-pointer reveal animate-float-slow" style="animation-delay: 2s;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-6 text-center border border-rose-200/70">
+                            <span class="text-4xl mb-3">∞</span>
+                            <h3 class="font-dancing text-3xl text-rose-deep">Simply Being You</h3>
+                            <p class="text-xs text-rose-400 mt-3 uppercase tracking-widest">Tap to reveal</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-pink-400 to-rose-500 text-white flex flex-col items-center justify-center p-6 text-center shadow-lg">
+                            <p class="font-medium text-base leading-relaxed">I don't just love one thing about you—I love the whole beautiful masterpiece that is Jeni.</p>
+                            <span class="mt-4 text-xl">❤️</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Infinite Love Meter -->
+        <section id="love-meter" class="max-w-3xl mx-auto px-6 py-16 text-center">
+            <div class="glass-strong rounded-[2.5rem] p-8 sm:p-12 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-rose-400 font-semibold">Measuring My Heart</span>
+                <h2 class="font-vibes text-5xl sm:text-6xl text-rose-deep mt-2 mb-3">Infinite Love Meter</h2>
+                <p class="text-sm sm:text-base text-rose-deep/75 mb-8">How much do I love Jeni? Tap below to find out!</p>
+
+                <div class="relative w-full h-8 bg-rose-100/80 rounded-full overflow-hidden shadow-inner border border-white p-1">
+                    <div id="meter-fill" class="h-full rounded-full bg-gradient-to-r from-rose-300 via-pink-400 to-rose-500 transition-all duration-700 ease-out flex items-center justify-end pr-2" style="width: 15%;">
+                        <span class="text-xs text-white font-bold drop-shadow">💗</span>
+                    </div>
+                </div>
+
+                <div class="mt-5 flex flex-col items-center gap-4">
+                    <p id="meter-text" class="font-dancing text-3xl sm:text-4xl text-rose-deep font-bold">15% — Just warming up...</p>
+                    <button id="meter-btn" type="button" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 text-white font-semibold shadow-lg shadow-rose-300/50 hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                        Fill With More Love! ✨
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. My Promises to Jeni -->
+        <section id="promises" class="max-w-6xl mx-auto px-6 py-24">
+            <div class="text-center mb-16 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-rose-400 font-semibold">From My Heart</span>
+                <h2 class="font-vibes text-5xl sm:text-6xl text-rose-deep mt-2">My Promises to Jeni</h2>
+                <p class="text-sm sm:text-base text-rose-deep/75 mt-3 max-w-md mx-auto">A few little vows I will keep for you, today and always.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-strong rounded-3xl p-6 text-center hover:-translate-y-2 transition-all duration-300 border border-rose-200/60 shadow-md hover:shadow-xl hover:shadow-rose-200/50 reveal">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-rose-100 to-pink-200 flex items-center justify-center text-3xl shadow-inner">😊</div>
+                    <h3 class="font-dancing text-2xl text-rose-deep mb-2">Always Make You Smile</h3>
+                    <p class="text-xs sm:text-sm text-rose-deep/80 leading-relaxed">I promise to be your daily dose of laughter, silly jokes, and warm comfort.</p>
+                </div>
+                <div class="glass-strong rounded-3xl p-6 text-center hover:-translate-y-2 transition-all duration-300 border border-rose-200/60 shadow-md hover:shadow-xl hover:shadow-rose-200/50 reveal">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-pink-100 to-rose-200 flex items-center justify-center text-3xl shadow-inner">🤝</div>
+                    <h3 class="font-dancing text-2xl text-rose-deep mb-2">Hold Your Hand</h3>
+                    <p class="text-xs sm:text-sm text-rose-deep/80 leading-relaxed">Through every sunny day and every stormy night, I will never let go of your hand.</p>
+                </div>
+                <div class="glass-strong rounded-3xl p-6 text-center hover:-translate-y-2 transition-all duration-300 border border-rose-200/60 shadow-md hover:shadow-xl hover:shadow-rose-200/50 reveal">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-amber-50 to-rose-200 flex items-center justify-center text-3xl shadow-inner">📣</div>
+                    <h3 class="font-dancing text-2xl text-rose-deep mb-2">Your Biggest Cheerleader</h3>
+                    <p class="text-xs sm:text-sm text-rose-deep/80 leading-relaxed">I will celebrate every dream, every little win, and stand proud right beside you.</p>
+                </div>
+                <div class="glass-strong rounded-3xl p-6 text-center hover:-translate-y-2 transition-all duration-300 border border-rose-200/60 shadow-md hover:shadow-xl hover:shadow-rose-200/50 reveal">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-rose-200 to-pink-100 flex items-center justify-center text-3xl shadow-inner">🌙</div>
+                    <h3 class="font-dancing text-2xl text-rose-deep mb-2">Endless Talks & Hugs</h3>
+                    <p class="text-xs sm:text-sm text-rose-deep/80 leading-relaxed">Late-night conversations, tightest hugs, and loving you endlessly every day.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Our Sweet Moments Timeline -->
+        <section id="moments" class="max-w-4xl mx-auto px-6 py-24">
+            <div class="text-center mb-16 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-rose-400 font-semibold">Memory Lane</span>
+                <h2 class="font-vibes text-5xl sm:text-6xl text-rose-deep mt-2">Our Sweet Moments</h2>
+            </div>
+
+            <div class="relative">
+                <div class="absolute left-6 sm:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-transparent via-rose-300 to-transparent sm:-translate-x-1/2"></div>
+
+                <!-- Moment 1 -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between mb-14 reveal">
+                    <div class="hidden sm:block sm:w-[45%]"></div>
+                    <div class="absolute left-6 sm:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-rose-400 border-4 border-white shadow-md shadow-rose-300 z-10"></div>
+                    <div class="ml-14 sm:ml-0 sm:w-[45%] glass-strong rounded-3xl p-6 hover:-translate-y-1 transition-transform">
+                        <div class="h-28 rounded-2xl mb-4 bg-gradient-to-br from-pink-100 via-rose-100 to-orange-50 flex items-center justify-center text-5xl shadow-inner">☕✨</div>
+                        <span class="text-xs font-semibold text-rose-400 uppercase tracking-wider">Chapter One</span>
+                        <h3 class="font-dancing text-2xl text-rose-deep mt-1">The Day We Met</h3>
+                        <p class="text-sm text-rose-deep/80 mt-2 leading-relaxed">A simple moment that quietly changed my whole life for the better. Talking to you felt effortless from the start.</p>
+                    </div>
+                </div>
+
+                <!-- Moment 2 -->
+                <div class="relative flex flex-col sm:flex-row-reverse items-start sm:items-center justify-between mb-14 reveal">
+                    <div class="hidden sm:block sm:w-[45%]"></div>
+                    <div class="absolute left-6 sm:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-pink-400 border-4 border-white shadow-md shadow-pink-300 z-10"></div>
+                    <div class="ml-14 sm:ml-0 sm:w-[45%] glass-strong rounded-3xl p-6 hover:-translate-y-1 transition-transform">
+                        <div class="h-28 rounded-2xl mb-4 bg-gradient-to-br from-rose-200 via-pink-100 to-purple-50 flex items-center justify-center text-5xl shadow-inner">🌇💕</div>
+                        <span class="text-xs font-semibold text-rose-400 uppercase tracking-wider">Chapter Two</span>
+                        <h3 class="font-dancing text-2xl text-rose-deep mt-1">Our First Long Talk</h3>
+                        <p class="text-sm text-rose-deep/80 mt-2 leading-relaxed">Hours flew by like minutes. That was when I knew I wanted to spend countless more sunsets with you, Jeni.</p>
+                    </div>
+                </div>
+
+                <!-- Moment 3 -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between reveal">
+                    <div class="hidden sm:block sm:w-[45%]"></div>
+                    <div class="absolute left-6 sm:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-rose-gold border-4 border-white shadow-md shadow-rose-300 z-10"></div>
+                    <div class="ml-14 sm:ml-0 sm:w-[45%] glass-strong rounded-3xl p-6 hover:-translate-y-1 transition-transform">
+                        <div class="h-28 rounded-2xl mb-4 bg-gradient-to-br from-amber-50 via-rose-100 to-pink-200 flex items-center justify-center text-5xl shadow-inner">∞ 💖</div>
+                        <span class="text-xs font-semibold text-rose-400 uppercase tracking-wider">Always & Forever</span>
+                        <h3 class="font-dancing text-2xl text-rose-deep mt-1">Every Day Since</h3>
+                        <p class="text-sm text-rose-deep/80 mt-2 leading-relaxed">Building inside jokes, sharing dreams, sending silly texts, and loving you deeper with every heartbeat.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Animated Wax-Sealed Love Letter Envelope -->
+        <section id="letter" class="max-w-3xl mx-auto px-6 py-28 text-center">
+            <div class="mb-20 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-rose-400 font-semibold">Just For You</span>
+                <h2 class="font-vibes text-5xl sm:text-6xl text-rose-deep mt-2">Love Letter for Jeni</h2>
+                <p id="envelope-hint" class="text-sm text-rose-deep/75 mt-3">Click the wax seal to open your letter 💌</p>
+            </div>
+
+            <div class="pt-16 pb-10 reveal">
+                <div id="envelope" class="envelope-wrapper" role="button" tabindex="0" aria-label="Open Love Letter">
+                    <div class="envelope-back"></div>
+
+                    <div class="envelope-letter text-left">
+                        <div class="flex justify-between items-center mb-2 border-b border-rose-100 pb-2">
+                            <span class="font-dancing text-2xl text-rose-deep">My Dearest Jeni,</span>
+                            <span class="text-rose-400 text-lg">💗</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-rose-deep/90 leading-relaxed">
+                            Thank you for being the sweetest part of my life, Jeni. Every day with you feels softer, brighter, and full of warmth. I love the way you laugh, the kindness in your heart, and the way you make ordinary days feel unforgettable.<br><br>
+                            No matter where life takes us, please always remember that you are deeply loved, completely cherished, and my favorite person in the whole wide world.<br><br>
+                            <span class="font-dancing text-xl text-rose-deep block text-right mt-2">Forever yours, Me ❤️</span>
+                        </p>
+                    </div>
+
+                    <div class="envelope-front-left"></div>
+                    <div class="envelope-front-right"></div>
+                    <div class="envelope-front-bottom"></div>
+                    <div class="envelope-flap"></div>
+
+                    <div class="wax-seal">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Playful Hug / Kiss & "Do You Love Me, Jeni?" Section -->
+        <section id="playful" class="max-w-3xl mx-auto px-6 py-24 text-center">
+            <div class="glass-strong rounded-[2.5rem] p-8 sm:p-14 reveal relative overflow-hidden">
+                <span class="text-4xl block mb-4 animate-bounce">🐻‍❄️💞</span>
+                <h2 class="font-vibes text-5xl sm:text-6xl text-rose-deep mb-3">Sending You All My Love</h2>
+                <p class="text-sm sm:text-base text-rose-deep/80 max-w-md mx-auto mb-8">
+                    Tap the buttons below whenever you miss me or just want a little burst of affection.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <button id="hug-btn" type="button" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-rose-300 to-rose-400 text-white font-semibold shadow-md shadow-rose-300/40 hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                        Send a Warm Hug 🤗
+                    </button>
+                    <button id="kiss-btn" type="button" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 text-white font-semibold shadow-md shadow-pink-300/40 hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                        Send a Million Kisses 💋
+                    </button>
+                </div>
+
+                <!-- Do You Love Me, Jeni? -->
+                <div class="mt-10 pt-8 border-t border-rose-100/80 relative">
+                    <h3 class="font-dancing text-3xl text-rose-deep mb-4">Do You Love Me, Jeni? 🥰</h3>
+                    <div class="flex flex-wrap items-center justify-center gap-4 min-h-[60px] relative">
+                        <button id="yes-btn" type="button" class="px-8 py-3 rounded-full bg-gradient-to-r from-pink-400 to-rose-500 text-white font-semibold shadow-md hover:scale-110 active:scale-95 transition-all cursor-pointer">
+                            Yes, Always! 💖
+                        </button>
+                        <button id="no-btn" type="button" class="px-7 py-3 rounded-full bg-white text-rose-deep border border-rose-200 font-semibold shadow-sm transition-all duration-200 cursor-pointer">
+                            No 🙈
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Love Counter -->
+                <div class="mt-8 pt-6 border-t border-rose-100/80">
+                    <p class="text-xs uppercase tracking-widest text-rose-400">Hugs & Kisses Sent</p>
+                    <p id="affection-count" class="font-dancing text-4xl text-rose-deep mt-1">0</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center pb-12 pt-4 px-6">
+        <p class="font-dancing text-2xl text-rose-deep/80">Made with endless love, just for Jeni.</p>
+        <p class="text-xs text-rose-400 mt-1">Always & Forever 💕</p>
+    </footer>
+
+
+    <!-- Floating Music Player for Jeni -->
+    <aside id="music-dock" class="music-dock glass-strong border border-rose-200/90" aria-label="Songs sung for Jeni">
+        <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span id="music-disc" class="w-9 h-9 rounded-full bg-gradient-to-br from-rose-400 to-pink-500 text-white flex items-center justify-center text-base shrink-0 shadow">🎵</span>
+                <div class="min-w-0">
+                    <p class="text-[10px] uppercase tracking-widest text-rose-400 font-bold">Sung For Jeni</p>
+                    <p id="track-title" class="text-xs font-bold text-rose-deep truncate">1. Tere Saath Saath</p>
+                </div>
+            </div>
+            <button id="toggle-dock-btn" type="button" aria-label="Minimize music player" class="w-7 h-7 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-deep text-xs font-bold cursor-pointer">—</button>
+        </div>
+
+        <div class="music-body mt-3">
+            <audio id="jeni-audio" preload="metadata"></audio>
+
+            <div class="flex items-center justify-center gap-3 mb-2">
+                <button id="prev-track-btn" type="button" aria-label="Previous song" class="w-8 h-8 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-deep text-xs font-bold cursor-pointer">⏮</button>
+                <button id="play-pause-btn" type="button" aria-label="Play or pause song" class="w-10 h-10 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 text-white text-sm font-bold shadow cursor-pointer">▶</button>
+                <button id="next-track-btn" type="button" aria-label="Next song" class="w-8 h-8 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-deep text-xs font-bold cursor-pointer">⏭</button>
+            </div>
+
+            <input id="seek-bar" type="range" min="0" max="100" value="0" step="0.1" class="w-full accent-pink-500 h-1.5 cursor-pointer">
+            <div class="flex justify-between text-[10px] text-rose-deep/70 mt-1">
+                <span id="current-time">0:00</span>
+                <span id="duration-time">0:00</span>
+            </div>
+
+            <div class="mt-2.5 space-y-1" id="playlist-buttons">
+                <button type="button" data-track="0" class="track-item w-full text-left px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-rose-100/90 text-rose-deep cursor-pointer">1. Tere Saath Saath</button>
+                <button type="button" data-track="1" class="track-item w-full text-left px-2.5 py-1.5 rounded-xl text-[11px] font-semibold hover:bg-rose-50 text-rose-deep/80 cursor-pointer">2. Jis Tarah Se</button>
+                <button type="button" data-track="2" class="track-item w-full text-left px-2.5 py-1.5 rounded-xl text-[11px] font-semibold hover:bg-rose-50 text-rose-deep/80 cursor-pointer">3. Bulleya (Acoustic)</button>
+            </div>
+
+            <label class="mt-2.5 block text-[10px] text-center text-rose-500 font-semibold underline cursor-pointer">
+                Load your 3 .mp3 files from device
+                <input id="local-mp3-input" type="file" accept="audio/*" multiple class="hidden">
+            </label>
+            <p id="audio-status" class="text-[10px] text-rose-deep/65 text-center mt-1">All 3 songs & 10 photos are ready! Just hit Play 💕</p>
+        </div>
+    </aside>
+
+    <!-- Love Jar Note Modal -->
+    <div id="jar-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-rose-950/50 backdrop-blur-sm">
+        <div id="jar-modal-box" class="glass-strong rounded-3xl p-6 sm:p-8 max-w-md w-full text-center relative shadow-2xl border-2 border-white love-toast">
+            <button id="jar-modal-close" type="button" aria-label="Close note" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-deep flex items-center justify-center text-xl font-bold transition cursor-pointer">&times;</button>
+            <span id="jar-modal-badge" class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-bold border mb-4"></span>
+            <p id="jar-modal-note" class="font-dancing text-2xl sm:text-3xl text-rose-deep leading-relaxed px-2 my-3"></p>
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <button id="jar-modal-another" type="button" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 text-white text-xs sm:text-sm font-semibold shadow-md hover:scale-105 active:scale-95 transition cursor-pointer">
+                    Pull Another Note ✨
+                </button>
+                <button id="jar-modal-close-btn" type="button" class="px-5 py-2.5 rounded-full bg-white text-rose-deep border border-rose-200 text-xs sm:text-sm font-semibold hover:bg-rose-50 transition cursor-pointer">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-rose-950/60 backdrop-blur-md">
+        <div class="relative max-w-2xl w-full glass-strong rounded-3xl p-4 sm:p-6 shadow-2xl love-toast">
+            <button id="lightbox-close" type="button" aria-label="Close photo" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-white text-rose-deep shadow-lg flex items-center justify-center hover:bg-rose-50 hover:scale-110 transition-all cursor-pointer font-bold text-xl">
+                &times;
+            </button>
+            <div class="rounded-2xl overflow-hidden bg-rose-50 max-h-[62vh] flex items-center justify-center">
+                <img id="lightbox-img" src="" alt="Memory with Jeni" class="w-full h-full max-h-[62vh] object-contain">
+            </div>
+            <div class="text-center mt-4 px-2">
+                <p id="lightbox-caption" class="font-dancing text-2xl sm:text-3xl text-rose-deep leading-snug"></p>
+                <div class="flex items-center justify-center gap-4 mt-4">
+                    <button id="lightbox-prev" type="button" class="px-4 py-1.5 rounded-full bg-rose-100 text-rose-deep text-sm font-medium hover:bg-rose-200 transition cursor-pointer">&larr; Prev</button>
+                    <span id="lightbox-counter" class="text-xs text-rose-400 font-semibold tracking-widest">1 / 10</span>
+                    <button id="lightbox-next" type="button" class="px-4 py-1.5 rounded-full bg-rose-100 text-rose-deep text-sm font-medium hover:bg-rose-200 transition cursor-pointer">Next &rarr;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            /* =========================================================
+               1. BACKGROUND CANVAS (Hearts, Petals, Sparkles & Bursts)
+            ========================================================= */
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let particles = [];
+            let bursts = [];
+
+            function resizeCanvas() {
+                if (!canvas) return;
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            function drawHeart(c, x, y, size, color, alpha, rot) {
+                c.save();
+                c.translate(x, y);
+                c.rotate(rot);
+                c.globalAlpha = alpha;
+                c.fillStyle = color;
+                c.beginPath();
+                c.moveTo(0, size * 0.3);
+                c.bezierCurveTo(-size, -size * 0.5, -size * 0.5, -size, 0, -size * 0.35);
+                c.bezierCurveTo(size * 0.5, -size, size, -size * 0.5, 0, size * 0.3);
+                c.fill();
+                c.restore();
+            }
+
+            const bgColors = ['#f9a8d4', '#fda4af', '#fbcfe8', '#f472b6', '#fde68a'];
+            for (let i = 0; i < 36; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: 6 + Math.random() * 10,
+                    speedY: 0.35 + Math.random() * 0.7,
+                    speedX: (Math.random() - 0.5) * 0.4,
+                    rot: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.015,
+                    alpha: 0.25 + Math.random() * 0.4,
+                    type: i % 3 === 0 ? 'sparkle' : 'heart',
+                    color: bgColors[i % bgColors.length]
+                });
+            }
+
+            function spawnBurst(x, y, count) {
+                const n = count || 28;
+                for (let i = 0; i < n; i++) {
+                    const angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.3;
+                    const speed = 2.5 + Math.random() * 5.5;
+                    bursts.push({
+                        x: x,
+                        y: y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 1.5,
+                        size: 7 + Math.random() * 9,
+                        alpha: 1,
+                        rot: Math.random() * Math.PI * 2,
+                        color: bgColors[Math.floor(Math.random() * bgColors.length)]
+                    });
+                }
+            }
+
+            function animateCanvas() {
+                if (!ctx) return;
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.y -= p.speedY;
+                    p.x += p.speedX + Math.sin(p.y * 0.01) * 0.2;
+                    p.rot += p.rotSpeed;
+
+                    if (p.y < -20) {
+                        p.y = height + 20;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x < -20) p.x = width + 20;
+                    if (p.x > width + 20) p.x = -20;
+
+                    if (p.type === 'heart') {
+                        drawHeart(ctx, p.x, p.y, p.size, p.color, p.alpha, p.rot);
+                    } else {
+                        ctx.save();
+                        ctx.globalAlpha = p.alpha;
+                        ctx.fillStyle = '#fff';
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size * 0.22, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+
+                for (let i = bursts.length - 1; i >= 0; i--) {
+                    const b = bursts[i];
+                    b.x += b.vx;
+                    b.y += b.vy;
+                    b.vy += 0.12;
+                    b.alpha -= 0.018;
+                    b.rot += 0.08;
+                    if (b.alpha <= 0) {
+                        bursts.splice(i, 1);
+                    } else {
+                        drawHeart(ctx, b.x, b.y, b.size, b.color, b.alpha, b.rot);
+                    }
+                }
+
+                requestAnimationFrame(animateCanvas);
+            }
+            animateCanvas();
+
+            let lastTrail = 0;
+            window.addEventListener('mousemove', function (e) {
+                const now = Date.now();
+                if (now - lastTrail < 85) return;
+                lastTrail = now;
+                const el = document.createElement('span');
+                el.className = 'trail-heart text-pink-400 text-sm';
+                el.textContent = '💗';
+                el.style.left = e.clientX + 'px';
+                el.style.top = e.clientY + 'px';
+                document.body.appendChild(el);
+                setTimeout(function () { el.remove(); }, 950);
+            });
+
+            /* =========================================================
+               TOAST HELPER
+            ========================================================= */
+            const toastContainer = document.getElementById('toast-container');
+            function showToast(message) {
+                if (!toastContainer) return;
+                const toast = document.createElement('div');
+                toast.className = 'love-toast glass-strong px-6 py-3 rounded-full text-sm sm:text-base font-semibold text-rose-deep shadow-xl border border-rose-200/80';
+                toast.textContent = message;
+                toastContainer.appendChild(toast);
+                setTimeout(function () {
+                    toast.style.opacity = '0';
+                    toast.style.transition = 'opacity 0.4s ease';
+                    setTimeout(function () { toast.remove(); }, 400);
+                }, 2800);
+            }
+
+            /* =========================================================
+               2. HERO TYPING EFFECT & BURST BUTTON
+            ========================================================= */
+            const phrases = [
+                'Every moment with you feels magical, Jeni ✨',
+                'You are my favorite smile, my calm, my home 💕',
+                'Loving you is the finest habit I have ever kept 💖',
+                'Loving you is the easiest thing I have ever done 💖'
+            ];
+            let pIdx = 0;
+            let cIdx = 0;
+            let isDeleting = false;
+            const typingEl = document.getElementById('typing-text');
+
+            function typeLoop() {
+                if (!typingEl) return;
+                const current = phrases[pIdx];
+                if (!isDeleting) {
+                    typingEl.textContent = current.slice(0, cIdx + 1);
+                    cIdx++;
+                    if (cIdx === current.length) {
+                        isDeleting = true;
+                        setTimeout(typeLoop, 1800);
+                        return;
+                    }
+                } else {
+                    typingEl.textContent = current.slice(0, cIdx - 1);
+                    cIdx--;
+                    if (cIdx === 0) {
+                        isDeleting = false;
+                        pIdx = (pIdx + 1) % phrases.length;
+                    }
+                }
+                setTimeout(typeLoop, isDeleting ? 35 : 65);
+            }
+            typeLoop();
+
+            const openHeartBtn = document.getElementById('open-heart-btn');
+            if (openHeartBtn) {
+                openHeartBtn.addEventListener('click', function () {
+                    const rect = openHeartBtn.getBoundingClientRect();
+                    spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 45);
+                    showToast('My heart is all yours, Jeni! 💖');
+                    const gallery = document.getElementById('gallery');
+                    if (gallery) {
+                        setTimeout(function () {
+                            gallery.scrollIntoView({ behavior: 'smooth' });
+                        }, 450);
+                    }
+                });
+            }
+
+            /* =========================================================
+               3. POLAROID GALLERY (10 PHOTOS) & LIGHTBOX
+            ========================================================= */
+            const memories = [
+                { src: '48679.jpg', caption: 'My favorite smile in the whole world, Jeni. 🌸' },
+                { src: '48680.jpg', caption: 'Every ordinary moment feels golden with you. ✨' },
+                { src: '48681.jpg', caption: 'You are my calm, my joy, and my home. 💕' },
+                { src: '48682.jpg', caption: 'Still falling for you a little more every day. 🌷' },
+                { src: '48683.jpg', caption: 'Sweetest heart, prettiest soul—always Jeni. 💖' },
+                { src: '48684.jpg', caption: 'I wish I could freeze this moment forever. ⏳' },
+                { src: '48685.jpg', caption: 'You glow brighter than every star in the sky. 🌟' },
+                { src: '48686.jpg', caption: 'My favorite adventure is wherever you are. 🥰' },
+                { src: '48687.jpg', caption: 'Thank you for making my life so soft and warm. 🤍' },
+                { src: '48688.jpg', caption: 'Forever & always, it will always be you, Jeni. ∞' }
+            ];
+
+            const polaroidGrid = document.getElementById('polaroid-grid');
+            const tilts = ['-2deg', '2deg', '-1.5deg', '1.8deg', '-2.2deg', '1.2deg'];
+
+            if (polaroidGrid) {
+                memories.forEach(function (mem, idx) {
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'polaroid-card text-left w-full cursor-pointer reveal';
+                    card.style.transform = 'rotate(' + tilts[idx % tilts.length] + ')';
+
+                    const fallbackSvg = 'https://placehold.co/600x700/fce7ec/b86b77?text=Jeni+%E2%9D%A4+' + encodeURIComponent(mem.src);
+
+                    card.innerHTML =
+                        '<div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-rose-soft flex items-center justify-center">' +
+                            '<img src="' + mem.src + '" alt="Memory ' + (idx + 1) + '" class="w-full h-full object-cover transition-transform duration-500" loading="lazy">' +
+                        '</div>' +
+                        '<p class="font-dancing text-xl sm:text-2xl text-rose-deep text-center mt-3 px-1 leading-snug">' + mem.caption + '</p>';
+
+                    const imgEl = card.querySelector('img');
+                    if (imgEl) {
+                        imgEl.addEventListener('error', function () {
+                            this.onerror = null;
+                            this.src = fallbackSvg;
+                        });
+                    }
+
+                    card.addEventListener('click', function () {
+                        openLightbox(idx);
+                    });
+
+                    polaroidGrid.appendChild(card);
+                });
+            }
+
+            let currentLightboxIdx = 0;
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxCounter = document.getElementById('lightbox-counter');
+
+            function updateLightbox() {
+                const mem = memories[currentLightboxIdx];
+                if (!mem || !lightboxImg || !lightboxCaption || !lightboxCounter) return;
+                const fallbackSvg = 'https://placehold.co/600x700/fce7ec/b86b77?text=Jeni+%E2%9D%A4+' + encodeURIComponent(mem.src);
+                lightboxImg.onerror = function () {
+                    this.onerror = null;
+                    this.src = fallbackSvg;
+                };
+                lightboxImg.src = mem.src;
+                lightboxCaption.textContent = mem.caption;
+                lightboxCounter.textContent = (currentLightboxIdx + 1) + ' / ' + memories.length;
+            }
+
+            function openLightbox(idx) {
+                currentLightboxIdx = idx;
+                updateLightbox();
+                if (lightbox) {
+                    lightbox.classList.remove('hidden');
+                    lightbox.classList.add('flex');
+                }
+            }
+
+            function closeLightbox() {
+                if (lightbox) {
+                    lightbox.classList.add('hidden');
+                    lightbox.classList.remove('flex');
+                }
+            }
+
+            function navigateLightbox(step) {
+                currentLightboxIdx = (currentLightboxIdx + step + memories.length) % memories.length;
+                updateLightbox();
+            }
+
+            const lbClose = document.getElementById('lightbox-close');
+            const lbPrev = document.getElementById('lightbox-prev');
+            const lbNext = document.getElementById('lightbox-next');
+            if (lbClose) lbClose.addEventListener('click', closeLightbox);
+            if (lbPrev) lbPrev.addEventListener('click', function () { navigateLightbox(-1); });
+            if (lbNext) lbNext.addEventListener('click', function () { navigateLightbox(1); });
+            if (lightbox) {
+                lightbox.addEventListener('click', function (e) {
+                    if (e.target === lightbox) closeLightbox();
+                });
+            }
+
+            /* =========================================================
+               4. 5 INTERACTIVE THEMED LOVE JARS (60 CLASSY ENGLISH NOTES)
+            ========================================================= */
+            const jarData = {
+                compliments: {
+                    title: 'Sweet Compliments Jar',
+                    emoji: '🌸',
+                    badgeClass: 'bg-pink-100 text-pink-600 border-pink-200',
+                    notes: [
+                        'Jeni, your smile has a quiet way of turning an ordinary room into gold. 🌸',
+                        'There is a rare grace in the way you listen, care, and simply exist. ✨',
+                        'Your eyes hold the kind of warmth people spend lifetimes trying to describe. 💕',
+                        'Effortless, radiant, unforgettable—every frame of you feels like art, Jeni. 🌷',
+                        'Your laugh is my favorite sound; it lingers long after the moment passes. 🎶',
+                        'You carry gentleness like a crown, Jeni, without ever needing to try. 💖',
+                        'If you could see yourself through my eyes, you would never doubt your magic. 🌟',
+                        'The way joy settles on your face when you are happy is my favorite view. ☀️',
+                        'Even half-asleep with tousled hair, you remain my prettiest sight, Jeni. 🧸',
+                        'You make kindness look natural, and that is what makes you extraordinary. 💗',
+                        'Your voice feels like a warm shawl on a cool evening. 🤍',
+                        'Out of every grace in this world, having you in mine feels the most unreal. 😍'
+                    ]
+                },
+                missyou: {
+                    title: 'Miss You Jar',
+                    emoji: '🌙',
+                    badgeClass: 'bg-purple-100 text-purple-700 border-purple-200',
+                    notes: [
+                        'Missing you, Jeni—in that quiet, heavy way that only happens over someone rare. 💜',
+                        'Whenever distance gets loud, close your eyes; my thoughts are already beside you. 🤗',
+                        'My favorite coordinate on any map will always be wherever you are, Jeni. ⏳',
+                        'Right now, I would trade a thousand words just to hold your hand in silence. 🤍',
+                        'Miles can keep us apart for a season, never from each other. 💕',
+                        'The quietest hours feel a little emptier until your name lights up my screen. 📱✨',
+                        'Consider this a standing, unhurried embrace waiting for the moment we meet. 🧸',
+                        'I catch myself saving small, lovely things just to tell you about them later. 🎧',
+                        'Even across the gap, Jeni, you are the first thought that steadies my day. 🌙',
+                        'Missing you is proof of how deeply you have woven yourself into my life. 💗',
+                        'One day the goodbyes will shrink to memories, and we will stay. 🏡',
+                        'Look up tonight, Jeni—somewhere under that same moon, I am thinking of you. 🌕✨'
+                    ]
+                },
+                latenight: {
+                    title: 'Late Night Love Jar',
+                    emoji: '✨',
+                    badgeClass: 'bg-amber-100 text-amber-700 border-amber-200',
+                    notes: [
+                        'Even at 2 a.m., Jeni, you are the calmest thought in my mind. 🌙',
+                        'Late nights with you feel like velvet—unhurried, honest, and softly lit. ✨',
+                        'May tonight bring you the kind of rest that leaves nothing heavy behind. 💫',
+                        'Before sleep takes the day, my last quiet wish is always for you, Jeni. 🥰',
+                        'You outshine every constellation the night sky tries to keep. 🌟',
+                        'I could listen to your unedited day for hours and still ask for more. ☁️',
+                        'Sleep well, Jeni; I will be waiting in the morning with twice the affection. 💖',
+                        'In the hush of midnight, my heart still speaks your name first. 🌹',
+                        'A gentle kiss for your forehead, your cheeks, and the tip of your nose. 😘',
+                        'After the noise of the world fades, you are still my sanctuary, Jeni. 🕯️',
+                        'Let go of today’s weight—tomorrow gets brighter the moment we talk. 💕',
+                        'If I could gather every quiet star, I would still leave the brightest one as you. 🌌'
+                    ]
+                },
+                silly: {
+                    title: 'Cute & Silly Jar',
+                    emoji: '🧸',
+                    badgeClass: 'bg-orange-100 text-orange-700 border-orange-200',
+                    notes: [
+                        'Official notice, Jeni: you owe me one unskippable, overly dramatic hug. 🤗',
+                        'Honestly, being this charming without a permit feels slightly unfair. 🙈💕',
+                        'House rules: you keep stealing my focus, and I keep pretending to mind. 😂❤️',
+                        'Even when you are trying to look stern, Jeni, you are dangerously adorable. 😜✨',
+                        'Side effect of thinking about you: an involuntary smile that ruins my composure. 🦋',
+                        'We could debate for an hour and I would still lose to your expression. 📶💖',
+                        'Your finest talent, Jeni, is turning nonsense into my favorite comedy. 😘',
+                        'Ranked above iced coffee, slow Sundays, and extra sleep: still you. 🍕❤️',
+                        'At this rate, I am going to run out of adjectives and have to invent new ones. 😍',
+                        'Consider this an I.O.U. for one cheek kiss, compounded with interest. 💋',
+                        'Part muse, part menace, entirely my favorite person to adore. 🤪💕',
+                        'No exchanges, no refunds—you are permanently claimed, Jeni. 🎉'
+                    ]
+                },
+                forever: {
+                    title: 'Forever & Future Jar',
+                    emoji: '💍',
+                    badgeClass: 'bg-rose-100 text-rose-700 border-rose-200',
+                    notes: [
+                        'Not just a chapter, Jeni—I want the whole library with you. 💍❤️',
+                        'I picture a sunlit home one day, filled with your laughter and slow mornings. 🏡',
+                        'Through bright forecasts and sudden rain, my hand stays right where it is. 🌧️☀️',
+                        'More stamps, more cities, more candid photos of you pretending not to pose. ✈️📸',
+                        'Silver hair and slower steps will never dim the way I look at you. 👵👴💕',
+                        'Every future I imagine quietly has your silhouette in the frame, Jeni. ✨',
+                        'I will always be in the front row clapping for the life you build. 📣💖',
+                        'Let us grow old with inside jokes only the two of us understand. 🤍',
+                        'You chose me once; I intend to earn that choice every single morning. 🌹',
+                        'Warm tea, familiar stories, and your hand nearby—that is my definition of wealth. ☕',
+                        'You are not a passing footnote in my story, Jeni; you are the thesis. 📖❤️',
+                        'Today, next year, and decades from now—still choosing you. ∞'
+                    ]
+                }
+            };
+
+            let jarOpenedCount = 0;
+            let activeJarKey = 'compliments';
+            const jarCountEl = document.getElementById('jar-opened-count');
+            const jarModal = document.getElementById('jar-modal');
+            const jarModalBadge = document.getElementById('jar-modal-badge');
+            const jarModalNote = document.getElementById('jar-modal-note');
+            const jarModalAnother = document.getElementById('jar-modal-another');
+            const jarModalClose = document.getElementById('jar-modal-close');
+            const jarModalCloseBtn = document.getElementById('jar-modal-close-btn');
+
+            function openJarNote(jarKey, btnEl) {
+                const info = jarData[jarKey];
+                if (!info) return;
+                activeJarKey = jarKey;
+
+                if (btnEl) {
+                    btnEl.classList.remove('jar-shaking');
+                    void btnEl.offsetWidth;
+                    btnEl.classList.add('jar-shaking');
+                    const rect = btnEl.getBoundingClientRect();
+                    spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 30);
+                }
+
+                const note = info.notes[Math.floor(Math.random() * info.notes.length)];
+                jarOpenedCount++;
+                if (jarCountEl) jarCountEl.textContent = jarOpenedCount;
+
+                if (jarModalBadge) {
+                    jarModalBadge.className = 'inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-bold border mb-4 ' + info.badgeClass;
+                    jarModalBadge.textContent = info.emoji + ' From: ' + info.title;
+                }
+                if (jarModalNote) {
+                    jarModalNote.textContent = '"' + note + '"';
+                }
+                if (jarModal) {
+                    jarModal.classList.remove('hidden');
+                    jarModal.classList.add('flex');
+                }
+            }
+
+            function closeJarModal() {
+                if (jarModal) {
+                    jarModal.classList.add('hidden');
+                    jarModal.classList.remove('flex');
+                }
+            }
+
+            document.querySelectorAll('.jar-card').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const key = btn.getAttribute('data-jar');
+                    openJarNote(key, btn);
+                });
+            });
+
+            if (jarModalAnother) {
+                jarModalAnother.addEventListener('click', function () {
+                    const rect = jarModalAnother.getBoundingClientRect();
+                    spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+                    openJarNote(activeJarKey, null);
+                });
+            }
+            if (jarModalClose) jarModalClose.addEventListener('click', closeJarModal);
+            if (jarModalCloseBtn) jarModalCloseBtn.addEventListener('click', closeJarModal);
+            if (jarModal) {
+                jarModal.addEventListener('click', function (e) {
+                    if (e.target === jarModal) closeJarModal();
+                });
+            }
+
+            /* =========================================================
+               5. FLIP CARDS (TAP SUPPORT FOR MOBILE)
+            ========================================================= */
+            document.querySelectorAll('.flip-card').forEach(function (card) {
+                card.addEventListener('click', function () {
+                    card.classList.toggle('flipped');
+                });
+            });
+
+            /* =========================================================
+               6. SCROLL REVEAL OBSERVER
+            ========================================================= */
+            const revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(function (el) {
+                revealObserver.observe(el);
+            });
+
+            /* =========================================================
+               7. LOVE LETTER ENVELOPE
+            ========================================================= */
+            const envelope = document.getElementById('envelope');
+            const envelopeHint = document.getElementById('envelope-hint');
+            if (envelope) {
+                envelope.addEventListener('click', function () {
+                    envelope.classList.toggle('open');
+                    const isOpen = envelope.classList.contains('open');
+                    if (envelopeHint) {
+                        envelopeHint.textContent = isOpen
+                            ? 'Tap again to tuck the letter back in 💌'
+                            : 'Click the wax seal to open your letter 💌';
+                    }
+                    if (isOpen) {
+                        const rect = envelope.getBoundingClientRect();
+                        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 32);
+                    }
+                });
+            }
+
+            /* =========================================================
+               8. INFINITE LOVE METER
+            ========================================================= */
+            let loveLevel = 15;
+            const meterFill = document.getElementById('meter-fill');
+            const meterText = document.getElementById('meter-text');
+            const meterBtn = document.getElementById('meter-btn');
+
+            if (meterBtn && meterFill && meterText) {
+                meterBtn.addEventListener('click', function () {
+                    const rect = meterBtn.getBoundingClientRect();
+                    if (loveLevel < 100) {
+                        loveLevel = Math.min(100, loveLevel + 28);
+                        meterFill.style.width = loveLevel + '%';
+                        meterText.textContent = loveLevel < 100
+                            ? loveLevel + '% — Growing bigger every second! 💕'
+                            : '100% — Wait... it is still climbing!';
+                        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+                    } else {
+                        loveLevel = 999;
+                        meterFill.style.width = '100%';
+                        meterFill.classList.add('animate-pulse');
+                        meterText.textContent = 'Infinity & Beyond ∞ — For Jeni, Always! 💖';
+                        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 55);
+                        showToast('My love for Jeni broke the meter! ∞💕');
+                    }
+                });
+            }
+
+            /* =========================================================
+               9. HUGS, KISSES & "DO YOU LOVE ME, JENI?"
+            ========================================================= */
+            let totalAffection = 0;
+            const affectionCountEl = document.getElementById('affection-count');
+            const hugBtn = document.getElementById('hug-btn');
+            const kissBtn = document.getElementById('kiss-btn');
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+
+            function addAffection(amount, btn, msg) {
+                totalAffection += amount;
+                if (affectionCountEl) affectionCountEl.textContent = totalAffection;
+                if (btn) {
+                    const rect = btn.getBoundingClientRect();
+                    spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 32);
+                }
+                showToast(msg);
+            }
+
+            if (hugBtn) {
+                hugBtn.addEventListener('click', function () {
+                    addAffection(1, hugBtn, 'Sending you the warmest, tightest hug, Jeni! 🤗💕');
+                });
+            }
+            if (kissBtn) {
+                kissBtn.addEventListener('click', function () {
+                    addAffection(1, kissBtn, 'Sending you a million sweet kisses, Jeni! 💋✨');
+                });
+            }
+            if (yesBtn) {
+                yesBtn.addEventListener('click', function () {
+                    addAffection(10, yesBtn, 'Yay!! I knew it! I love you forever, Jeni! 💖🎉');
+                });
+            }
+
+            function moveNoBtn() {
+                if (!noBtn) return;
+                const x = (Math.random() - 0.5) * 160;
+                const y = (Math.random() - 0.5) * 80;
+                noBtn.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+            }
+            if (noBtn) {
+                noBtn.addEventListener('mouseenter', moveNoBtn);
+                noBtn.addEventListener('touchstart', moveNoBtn, { passive: true });
+                noBtn.addEventListener('click', moveNoBtn);
+            }
+
+            /* =========================================================
+               10. 3-SONG PLAYLIST PLAYER FOR JENI
+            ========================================================= */
+            const tracks = [
+                { title: '1. Tere Saath Saath', src: 'song1_tere_saath.m4a' },
+                { title: '2. Jis Tarah Se', src: 'song2_jis_tarah.mp3' },
+                { title: '3. Bulleya (Acoustic)', src: 'song3_bulleya.mp3' }
+            ];
+            let trackIdx = 0;
+            const audioEl = document.getElementById('jeni-audio');
+            const trackTitleEl = document.getElementById('track-title');
+            const playPauseBtn = document.getElementById('play-pause-btn');
+            const prevTrackBtn = document.getElementById('prev-track-btn');
+            const nextTrackBtn = document.getElementById('next-track-btn');
+            const seekBar = document.getElementById('seek-bar');
+            const currentTimeEl = document.getElementById('current-time');
+            const durationTimeEl = document.getElementById('duration-time');
+            const statusEl = document.getElementById('audio-status');
+            const musicDock = document.getElementById('music-dock');
+            const toggleDockBtn = document.getElementById('toggle-dock-btn');
+            const localMp3Input = document.getElementById('local-mp3-input');
+            const trackBtns = Array.from(document.querySelectorAll('.track-item'));
+
+            function fmtTime(sec) {
+                if (!isFinite(sec) || sec < 0) return '0:00';
+                const m = Math.floor(sec / 60);
+                const s = Math.floor(sec % 60);
+                return m + ':' + (s < 10 ? '0' : '') + s;
+            }
+
+            function highlightTrack() {
+                trackBtns.forEach(function (btn, i) {
+                    const active = i === trackIdx;
+                    btn.className = 'track-item w-full text-left px-2.5 py-1.5 rounded-xl text-[11px] font-semibold cursor-pointer ' +
+                        (active ? 'bg-rose-200/90 text-rose-900' : 'hover:bg-rose-50 text-rose-deep/80');
+                });
+            }
+
+            function loadTrack(idx, autoPlay) {
+                trackIdx = (idx + tracks.length) % tracks.length;
+                const t = tracks[trackIdx];
+                if (audioEl) {
+                    audioEl.src = t.src;
+                    audioEl.load();
+                    if (autoPlay) {
+                        audioEl.play().catch(function () {
+                            if (statusEl) statusEl.textContent = 'Tap Play or load ' + t.src + ' from your device.';
+                        });
+                    }
+                }
+                if (trackTitleEl) trackTitleEl.textContent = t.title;
+                highlightTrack();
+            }
+
+            if (playPauseBtn && audioEl) {
+                playPauseBtn.addEventListener('click', function () {
+                    if (audioEl.paused) {
+                        audioEl.play().catch(function () {
+                            if (statusEl) statusEl.textContent = 'Add ' + tracks[trackIdx].src + ' next to the HTML or pick a file.';
+                        });
+                    } else {
+                        audioEl.pause();
+                    }
+                });
+                audioEl.addEventListener('play', function () {
+                    playPauseBtn.textContent = '⏸';
+                    if (statusEl) statusEl.textContent = 'Playing for Jeni 💕';
+                });
+                audioEl.addEventListener('pause', function () {
+                    playPauseBtn.textContent = '▶';
+                });
+                audioEl.addEventListener('timeupdate', function () {
+                    if (!audioEl.duration) return;
+                    seekBar.value = (audioEl.currentTime / audioEl.duration) * 100;
+                    currentTimeEl.textContent = fmtTime(audioEl.currentTime);
+                    durationTimeEl.textContent = fmtTime(audioEl.duration);
+                });
+                audioEl.addEventListener('ended', function () {
+                    loadTrack(trackIdx + 1, true);
+                });
+                audioEl.addEventListener('error', function () {
+                    if (statusEl) statusEl.textContent = 'Missing ' + tracks[trackIdx].src + ' — use the picker above.';
+                });
+            }
+
+            if (seekBar && audioEl) {
+                seekBar.addEventListener('input', function () {
+                    if (!audioEl.duration) return;
+                    audioEl.currentTime = (seekBar.value / 100) * audioEl.duration;
+                });
+            }
+            if (prevTrackBtn) prevTrackBtn.addEventListener('click', function () { loadTrack(trackIdx - 1, true); });
+            if (nextTrackBtn) nextTrackBtn.addEventListener('click', function () { loadTrack(trackIdx + 1, true); });
+            trackBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    loadTrack(parseInt(btn.getAttribute('data-track'), 10), true);
+                });
+            });
+            if (toggleDockBtn && musicDock) {
+                toggleDockBtn.addEventListener('click', function () {
+                    musicDock.classList.toggle('minimized');
+                    toggleDockBtn.textContent = musicDock.classList.contains('minimized') ? '+' : '—';
+                });
+            }
+            if (localMp3Input) {
+                localMp3Input.addEventListener('change', function (e) {
+                    const files = Array.from(e.target.files || []);
+                    if (!files.length) return;
+                    files.slice(0, 3).forEach(function (file, i) {
+                        tracks[i].src = URL.createObjectURL(file);
+                        tracks[i].title = (i + 1) + '. ' + file.name.replace(/\.[^/.]+$/, '');
+                        if (trackBtns[i]) trackBtns[i].textContent = tracks[i].title;
+                    });
+                    loadTrack(0, true);
+                    if (statusEl) statusEl.textContent = 'Loaded ' + Math.min(files.length, 3) + ' local song(s) ✨';
+                });
+            }
+            loadTrack(0, false);
+
+        });
+    </script>
+</body>
+</html>
